@@ -48,4 +48,14 @@ class AeroportController extends Controller
 
             return redirect()->route('aeroports.index')->with('success', 'Aéroport mis à jour avec succès.');
         }
+
+        public function destroy(Aeroport $aeroport)
+        {
+            if($aeroport->terminals()->exists()) {
+                return redirect()->route('aeroports.index')->with('error', 'Impossible de supprimer cet aéroport car il est associé à des terminaux.');
+            }else{
+                $aeroport->delete();
+                return redirect()->route('aeroports.index')->with('success', 'Aéroport supprimé avec succès.');
+            }
+        }
 }

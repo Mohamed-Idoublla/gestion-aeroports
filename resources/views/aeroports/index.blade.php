@@ -13,7 +13,17 @@
     
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h1>Liste des Aéroports</h1>
-    
+            @if(session('success'))
+                <div class="alert alert-success">
+                    {{ session('success') }}
+                </div>
+            @endif
+            @if(session('error'))
+                <div class="alert alert-danger">
+                    {{ session('error') }}
+                </div>
+            @endif
+
             <a href="{{ route('aeroports.create') }}" class="btn btn-success">
                 Ajouter un aéroport
             </a>
@@ -57,6 +67,14 @@
                                class="btn btn-warning btn-sm">
                                 Modifier
                             </a>
+                            <form action="{{ route('aeroports.destroy', $aeroport) }}" method="POST" class="d-inline">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger btn-sm"
+                                        onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet aéroport ?')">
+                                    Supprimer
+                                </button>
+                            </form>
                         </td>
                     </tr>
                 @endforeach
